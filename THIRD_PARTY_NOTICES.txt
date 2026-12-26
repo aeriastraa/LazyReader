@@ -1,0 +1,17 @@
+Third-Party Notices
+===================
+
+MediaPipe Face Landmarker (face_detector.tflite, face_landmarks_detector.tflite)
+Copyright Google LLC
+Licensed under the Apache License, Version 2.0.
+Source bundle:
+  https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+SHA-256:
+  64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff
+
+You may obtain a copy of the Apache License, Version 2.0 at:
+  https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied.

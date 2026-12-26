@@ -1,0 +1,18 @@
+[package]
+name = "lr-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "lazy-reader"
+path = "src/main.rs"
+
+[dependencies]
+lr-config.workspace = true
+lr-gaze.workspace = true
+lr-capture.workspace = true
+lr-vision.workspace = true
+lr-scroll.workspace = true
+lr-overlay.workspace = true
+windows.workspace = true

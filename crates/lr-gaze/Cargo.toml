@@ -1,0 +1,10 @@
+[package]
+name = "lr-gaze"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lr-config.workspace = true
+serde.workspace = true
+toml.workspace = true

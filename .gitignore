@@ -1,0 +1,6 @@
+/target/
+/assets/models/extracted/
+/assets/models/*.task
+__pycache__/
+*.pyc
+*.tmp

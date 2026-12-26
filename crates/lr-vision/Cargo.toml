@@ -1,0 +1,11 @@
+[package]
+name = "lr-vision"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lr-capture.workspace = true
+lr-config.workspace = true
+lr-gaze.workspace = true
+windows.workspace = true
