@@ -2,6 +2,8 @@
 //! state machine, worker thread (latest-frame-only), real & demo calibration/test,
 //! and `--self-test` RAM probe.
 
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 mod main_ui;
 mod mem;
 mod windows_ui;
@@ -159,13 +161,30 @@ fn find_icons_dir() -> Option<std::path::PathBuf> {
     candidates.into_iter().find(|p| p.exists())
 }
 
+#[cfg(all(windows, not(debug_assertions)))]
+fn attach_parent_console() {
+    const ATTACH_PARENT_PROCESS: u32 = u32::MAX;
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn AttachConsole(dw_process_id: u32) -> i32;
+    }
+    unsafe {
+        let _ = AttachConsole(ATTACH_PARENT_PROCESS);
+    }
+}
+
+#[cfg(not(all(windows, not(debug_assertions))))]
+fn attach_parent_console() {}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.iter().any(|a| a == "--self-test") {
+        attach_parent_console();
         let code = run_self_test();
         std::process::exit(code);
     }
     if args.iter().any(|a| a == "--probe-camera") {
+        attach_parent_console();
         let code = run_probe_camera();
         std::process::exit(code);
     }
