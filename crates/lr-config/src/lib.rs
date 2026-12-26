@@ -187,8 +187,8 @@ impl Default for ScrollConfig {
         Self {
             scroll_speed: 240.0,
             speed_pixels_per_second: None,
-            top_zone: 0.25,
-            bottom_zone: 0.72,
+            top_zone: 0.15,
+            bottom_zone: 0.85,
             allow_scroll_up: true,
             glasses_mode: GlassesMode::WithoutGlasses,
         }
